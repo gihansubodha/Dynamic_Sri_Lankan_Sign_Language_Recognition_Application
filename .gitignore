@@ -1,11 +1,7 @@
-# =============================================================================
 # Dynamic Sri Lankan Sign Language Recognition Application
 # PUBLIC REPOSITORY IGNORE POLICY
-# =============================================================================
 
-# -----------------------------------------------------------------------------
 # Python environments / caches / build output
-# -----------------------------------------------------------------------------
 .venv/
 .venv_ml/
 venv/
@@ -20,18 +16,16 @@ build/
 dist/
 *.egg-info/
 
-# -----------------------------------------------------------------------------
+
 # IDE / OS
-# -----------------------------------------------------------------------------
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# -----------------------------------------------------------------------------
+
 # Secrets / local configuration
-# -----------------------------------------------------------------------------
 .env
 .env.*
 !.env.example
@@ -42,9 +36,7 @@ desktop.ini
 secrets/
 credentials/
 
-# -----------------------------------------------------------------------------
 # Participant / signer media - NEVER publish
-# -----------------------------------------------------------------------------
 *.mp4
 *.mov
 *.avi
@@ -61,32 +53,26 @@ dataset_gathering/dataset/metadata.csv
 dataset_gathering/dataset/05_metadata/dataset_v1_manifest.csv
 dataset_gathering/dataset/05_metadata/dataset_v1_hashes.sha256
 
-# -----------------------------------------------------------------------------
+
 # Derived ML data - reproducible but too large/noisy for source control
-# -----------------------------------------------------------------------------
 dataset_gathering/dataset/02_processed/
 dataset_gathering/dataset/03_landmarks/
 dataset_gathering/dataset/04_sequences/
 
-# -----------------------------------------------------------------------------
+
 # Intermediate / superseded model checkpoints
 # Keep ONLY the canonical frozen Model v1 directory.
-# -----------------------------------------------------------------------------
 dataset_gathering/dataset/06_models/baseline/
 dataset_gathering/dataset/06_models/temporal/
 
-# -----------------------------------------------------------------------------
 # Evaluation outputs
 # Keep raw experiment output local. Curated public evidence will be copied
 # later to docs/evidence/.
-# -----------------------------------------------------------------------------
 dataset_gathering/dataset/07_evaluation/
 
-# -----------------------------------------------------------------------------
 # Live-calibration development / audit / search outputs
 # Keep only the frozen Policy v1 directory under phase_5c plus the top-level
 # frozen rule contract. Curated final evidence goes to docs/evidence/.
-# -----------------------------------------------------------------------------
 dataset_gathering/dataset/08_live_calibration/phase_5b2/
 dataset_gathering/dataset/08_live_calibration/phase_5b4/
 dataset_gathering/dataset/08_live_calibration/phase_5c1/
@@ -95,9 +81,7 @@ dataset_gathering/dataset/08_live_calibration/phase_5c2/
 dataset_gathering/dataset/08_live_calibration/phase_5d1/
 dataset_gathering/dataset/08_live_calibration/phase_5d2/
 
-# -----------------------------------------------------------------------------
 # Archives / temporary exports
-# -----------------------------------------------------------------------------
 *.zip
 *.7z
 *.rar
@@ -108,35 +92,27 @@ dataset_gathering/dataset/08_live_calibration/phase_5d2/
 *.temp
 *.log
 
-# -----------------------------------------------------------------------------
 # Third-party MediaPipe model asset
 # Do not publish the binary in the first public commit. We will add an
 # official download/setup mechanism after verifying redistribution terms.
-# -----------------------------------------------------------------------------
 ml_pipeline/models/mediapipe/holistic_landmarker.task
 
 # Runtime/local pipeline outputs
 ml_pipeline/logs/
 ml_pipeline/evaluation/
 
-# -----------------------------------------------------------------------------
 # Old/superseded local source backups
 # Keep the current production file and official phase source only.
-# -----------------------------------------------------------------------------
 ml_pipeline/src/inference/phase_6_end_user_app_not_using*.py
 ml_pipeline/src/inference/phase_6_end_user_app_last_working_backup*.py
 ml_pipeline/src/inference/phase_6_end_user_app_working*.py
 ml_pipeline/src/training/phase_3e0_pre_tuning_backup.py
 
-# -----------------------------------------------------------------------------
 # Generated report output - generators are versioned, generated copies are
 # curated later into docs/evidence/ instead of committing every local output.
-# -----------------------------------------------------------------------------
 project_tools/report_evidence_generation/report_generated_evidence/
 
-# -----------------------------------------------------------------------------
 # Local Git-audit/setup helpers used before the first public push
-# -----------------------------------------------------------------------------
 00_project_structure_audit.py
 project_structure_audit.txt
 scripts/01_initialize_git.ps1
@@ -146,3 +122,6 @@ scripts/04_freeze_release_hashes.ps1
 
 # TTS temporary audio
 ssl_tts_*.mp3
+
+# Local architecture migration backups
+.a*_local_backup/

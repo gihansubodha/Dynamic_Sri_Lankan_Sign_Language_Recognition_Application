@@ -12,8 +12,15 @@ class ApplicationEvent:
     payload: Any = None
 
 
+# Domain/application-facing events.
 SIGN_DETECTED = "sign_detected"
 STATE_CHANGED = "state_changed"
 WARMUP_CHANGED = "warmup_changed"
-CAMERA_CHANGED = "camera_changed"
+FRAME_UPDATED = "frame_updated"
+
+# Runtime lifecycle events translated from the validated legacy engine.
+ENGINE_LOADING = "engine_loading"
+ENGINE_VERIFIED = "engine_verified"
+CAMERA_OPENED = "camera_opened"
+ENGINE_STOPPED = "engine_stopped"
 ERROR_OCCURRED = "error_occurred"
