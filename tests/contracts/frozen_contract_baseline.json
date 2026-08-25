@@ -1,0 +1,70 @@
+{
+  "baseline_name": "post-A5 validated architecture baseline",
+  "created_utc": "2026-08-25T04:18:15.196492+00:00",
+  "purpose": "Regression protection only. Any intentional future Model/Policy version must create a separately versioned baseline.",
+  "documented_contract": {
+    "sequence_length": 64,
+    "feature_size": 258,
+    "class_count": 20,
+    "gate_feature_count": 28,
+    "gate_threshold": 0.65,
+    "inference_stride": 4,
+    "temporal_window": 3,
+    "temporal_persistence": 0.6,
+    "pose_loss_reset_frames": 8
+  },
+  "artifacts": {
+    "dataset_gathering/dataset/06_models/frozen/model_v1_final/best_transformer_model_v1.pt": {
+      "sha256": "7ee1e7cec70738aa20fc9af3b0b732f39875fe35cbc3679d7f85cc2e6b5f2f79",
+      "size_bytes": 1249781
+    },
+    "dataset_gathering/dataset/06_models/frozen/model_v1_final/FINAL_MODEL_V1_MANIFEST.json": {
+      "sha256": "5c7acdfc7b299f1aaf5ac974a8218532e938757216ff8f7244e11f5a45355926",
+      "size_bytes": 8992
+    },
+    "dataset_gathering/dataset/06_models/frozen/model_v1_final/FINAL_MODEL_V1_SHA256.csv": {
+      "sha256": "3345440ae56763da2da9f607fd723c1220f013b59c2499feaaa055b04b65a169",
+      "size_bytes": 1357
+    },
+    "dataset_gathering/dataset/06_models/frozen/model_v1_final/labels_v1.json": {
+      "sha256": "d4d9a2751804c13eaf27fc3ece7c1d57270612cb11d877922d9712e4d1e8cb77",
+      "size_bytes": 765
+    },
+    "dataset_gathering/dataset/08_live_calibration/phase_5c/FROZEN_SERVING_RULES_V1.json": {
+      "sha256": "7e086e4e271aa306e6a72d18942358020fde9d5f846d1efdfbe921764b8549ae",
+      "size_bytes": 3001
+    },
+    "dataset_gathering/dataset/08_live_calibration/phase_5c/serving_policy_v1/FREEZE_VERIFICATION.json": {
+      "sha256": "1dc838bbe9d86960afb51a746d40110a4ccb1ef261695d1eb60f1958d82695e8",
+      "size_bytes": 1696
+    },
+    "dataset_gathering/dataset/08_live_calibration/phase_5c/serving_policy_v1/GATE_FEATURE_CONTRACT.json": {
+      "sha256": "14270de0f501436ecbabac9c912e96bdb4ea19026d6421739357c11d8fe90603",
+      "size_bytes": 1631
+    },
+    "dataset_gathering/dataset/08_live_calibration/phase_5c/serving_policy_v1/SERVING_POLICY_V1.json": {
+      "sha256": "103149a9fb2a79d25f21c1f63582d8113c3e2743387f4143cb990457437e61ab",
+      "size_bytes": 2547
+    },
+    "dataset_gathering/dataset/08_live_calibration/phase_5c/serving_policy_v1/TRAINING_PROVENANCE.json": {
+      "sha256": "3152580292c39d526f9046ae823624455eba64f164aafce1d0b1fa83b885987d",
+      "size_bytes": 1298
+    },
+    "dataset_gathering/dataset/08_live_calibration/phase_5c/serving_policy_v1/second_stage_gate_rf_diag.joblib": {
+      "sha256": "4a1389aee5bee76dba4a21a7ddb04b4b15110942c1f9b235559577dcf5c87884",
+      "size_bytes": 870286
+    },
+    "ml_pipeline/src/inference/phase_5e1_integrated_frozen_live_smoke_camera_fixed.py": {
+      "sha256": "75bf4a3fb8c7db8e382d36bbd55a081a7b564b1af795cb50e965f4f543a0b44b",
+      "size_bytes": 60043
+    },
+    "ml_pipeline/src/inference/phase_6_end_user_app.py": {
+      "sha256": "f3b7d0d14487aeab1a0007fa860810a1e98eb26530b2df6dbe5ff2da46d9b74d",
+      "size_bytes": 75220
+    },
+    "ml_pipeline/src/inference/sinhala_labels_v1.json": {
+      "sha256": "1ec385e5d1547bc4bf0b9c63b7217cda6265765f984ab9b642b1862c2285f413",
+      "size_bytes": 2768
+    }
+  }
+}
