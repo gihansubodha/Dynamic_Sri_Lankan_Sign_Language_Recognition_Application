@@ -1,0 +1,131 @@
+{
+  "phase": "Phase 3D.1 Compact Transformer Temporal Model",
+  "generated_utc": "2026-08-22T05:55:23.771345+00:00",
+  "run_mode": "full",
+  "smoke_test_result_is_not_final": false,
+  "device": {
+    "type": "cuda",
+    "description": "CUDA - NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch_version": "2.5.1+cu121",
+    "torch_cuda_version": "12.1"
+  },
+  "dataset": {
+    "train_available": 600,
+    "validation_available": 200,
+    "train_used": 600,
+    "validation_used": 200,
+    "classes": 20,
+    "labels": [
+      "Again",
+      "Ayubowan",
+      "Baby",
+      "Dont_Know",
+      "Food",
+      "Help",
+      "How_are_you",
+      "How_many",
+      "How_much",
+      "I",
+      "One",
+      "Police",
+      "Problem",
+      "Road",
+      "Small",
+      "Thank_you",
+      "Time",
+      "Where",
+      "Wrong",
+      "You"
+    ],
+    "test_used": false
+  },
+  "input": {
+    "sequence_shape": [
+      64,
+      258
+    ],
+    "feature_version": "ssl_v1_body_centered_64x258",
+    "presence_masks_concatenated": false
+  },
+  "model": {
+    "architecture": "Linear projection + learned positional embedding + 2-layer Transformer encoder + mean temporal pooling + classifier",
+    "d_model": 128,
+    "num_heads": 4,
+    "num_encoder_layers": 2,
+    "ffn_width": 256,
+    "parameter_count": 309140,
+    "trainable_parameter_count": 309140,
+    "input_dropout": 0.2,
+    "transformer_dropout": 0.2,
+    "classifier_dropout": 0.3,
+    "positional_encoding": "learned",
+    "temporal_pooling": "mean",
+    "checkpoint_file": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\06_models\\temporal\\transformer\\transformer_full\\20260822_112507\\best_transformer_checkpoint.pt",
+    "checkpoint_sha256": "7ee1e7cec70738aa20fc9af3b0b732f39875fe35cbc3679d7f85cc2e6b5f2f79"
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "batch_size": 32,
+    "maximum_epochs": 80,
+    "epochs_completed": 30,
+    "best_epoch": 18,
+    "early_stopping_patience": 12,
+    "random_seed": 42,
+    "training_seconds": 15.714
+  },
+  "metrics": {
+    "train_loss": 0.355429,
+    "train_accuracy": 1.0,
+    "train_macro_f1": 1.0,
+    "validation_loss": 0.806504,
+    "validation_accuracy": 0.885,
+    "validation_balanced_accuracy": 0.885,
+    "validation_macro_precision": 0.912697,
+    "validation_macro_recall": 0.885,
+    "validation_macro_f1": 0.876836,
+    "validation_weighted_f1": 0.876836
+  },
+  "baseline_comparison": {
+    "comparison_valid": true,
+    "reference_file": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\baseline\\baseline_full\\20260822_103904\\baseline_results.json",
+    "reference_accuracy": 0.545,
+    "reference_macro_f1": 0.494243,
+    "accuracy_difference": 0.34,
+    "macro_f1_difference": 0.382593
+  },
+  "gru_comparison": {
+    "comparison_valid": true,
+    "reference_file": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\gru\\gru_full\\20260822_110328\\gru_results.json",
+    "reference_accuracy": 0.845,
+    "reference_macro_f1": 0.828133,
+    "accuracy_difference": 0.04,
+    "macro_f1_difference": 0.048703
+  },
+  "lstm_comparison": {
+    "comparison_valid": true,
+    "reference_file": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\lstm\\lstm_full\\20260822_111414\\lstm_results.json",
+    "reference_accuracy": 0.8,
+    "reference_macro_f1": 0.776074,
+    "accuracy_difference": 0.085,
+    "macro_f1_difference": 0.100762
+  },
+  "evidence_files": {
+    "training_history_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_full\\20260822_112507\\training_history.csv",
+    "training_history_json": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_full\\20260822_112507\\training_history.json",
+    "validation_predictions_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_full\\20260822_112507\\validation_predictions.csv",
+    "per_class_metrics_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_full\\20260822_112507\\per_class_metrics.csv",
+    "confusion_matrix_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_full\\20260822_112507\\confusion_matrix.csv"
+  },
+  "interpretation_rules": [
+    "Smoke-test performance is not a final model result.",
+    "The best checkpoint is selected by VALIDATION macro F1.",
+    "Architecture comparisons are valid only for full 600/200 runs.",
+    "TRAIN/VALIDATION only are used during model development.",
+    "TEST remains untouched until architecture/model selection is frozen."
+  ]
+}

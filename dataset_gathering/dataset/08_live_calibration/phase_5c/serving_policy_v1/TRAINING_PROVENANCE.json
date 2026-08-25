@@ -1,0 +1,32 @@
+{
+  "policy_id": "ssl_serving_policy_v1",
+  "training_data": "CAL-DEV Protocol v1 only",
+  "cal_dev_total_samples": 157,
+  "prediction_bearing_samples": 145,
+  "gate_training_rows": 2467,
+  "safe_accept_rows": 907,
+  "reject_rows": 1560,
+  "training_matrix_sha256": "5573e2c60160a9e7c821d830141165a7fdc1f7ddd199b6f90f4bca53ba0ef708",
+  "training_probability_sha256": "9941794b23aa111eab6e7303b5dbd33ef634b7ec5fbcda4d7ee791041a6e244c",
+  "phase_5c2_source_sha256": "cc1ce2ddb18d291870a90f2c446543a9371c610c5840b76838dd5b600004c82c",
+  "model_v1_checkpoint_sha256": "7ee1e7cec70738aa20fc9af3b0b732f39875fe35cbc3679d7f85cc2e6b5f2f79",
+  "selection_metrics_from_grouped_oof_cal_dev": {
+    "sign_sample_success": 0.89,
+    "macro_sign_sample_success": 0.89,
+    "worst_sign_sample_success": 0.6,
+    "wrong_sign_sample_emission": 0.13,
+    "idle_rejection": 1.0,
+    "unknown_rejection": 0.92,
+    "emitted_sign_precision": 0.9131147540983606
+  },
+  "pose_loss_choice": {
+    "pose_loss_frames": 8,
+    "no_person_samples_detected": 12,
+    "no_person_samples_total": 12,
+    "mean_detection_seconds": 0.2524725000000014,
+    "max_detection_seconds": 0.2582450000000023
+  },
+  "dataset_v1_test_read": false,
+  "cal_holdout_accessed": false,
+  "model_v1_modified": false
+}

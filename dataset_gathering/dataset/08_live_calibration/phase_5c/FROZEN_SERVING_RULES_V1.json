@@ -1,0 +1,44 @@
+{
+  "manifest_type": "FROZEN_SERVING_RULES_V1",
+  "policy_id": "ssl_serving_policy_v1",
+  "freeze_status": "FROZEN",
+  "created_utc": "2026-08-22T23:25:28.865418+00:00",
+  "frozen_policy_directory": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c\\serving_policy_v1",
+  "gate_artifact": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c\\serving_policy_v1\\second_stage_gate_rf_diag.joblib",
+  "feature_contract": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c\\serving_policy_v1\\GATE_FEATURE_CONTRACT.json",
+  "serving_policy_contract": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c\\serving_policy_v1\\SERVING_POLICY_V1.json",
+  "training_provenance": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c\\serving_policy_v1\\TRAINING_PROVENANCE.json",
+  "freeze_verification": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c\\serving_policy_v1\\FREEZE_VERIFICATION.json",
+  "selected_policy": {
+    "gate_model": "rf_diag",
+    "gate_probability_threshold": 0.65,
+    "stability_window": 3,
+    "stability_ratio": 0.6,
+    "pose_loss_reset_frames": 8
+  },
+  "development_evidence": {
+    "cal_dev_samples": 157,
+    "sign_sample_success": 0.89,
+    "worst_sign_sample_success": 0.6,
+    "wrong_sign_sample_emission": 0.13,
+    "idle_rejection": 1.0,
+    "unknown_rejection": 0.92,
+    "evidence_type": "grouped out-of-fold CAL-DEV development evidence"
+  },
+  "integrity_sha256": {
+    "gate_artifact_sha256": "4a1389aee5bee76dba4a21a7ddb04b4b15110942c1f9b235559577dcf5c87884",
+    "feature_contract_sha256": "14270de0f501436ecbabac9c912e96bdb4ea19026d6421739357c11d8fe90603",
+    "serving_policy_contract_sha256": "103149a9fb2a79d25f21c1f63582d8113c3e2743387f4143cb990457437e61ab",
+    "training_provenance_sha256": "3152580292c39d526f9046ae823624455eba64f164aafce1d0b1fa83b885987d",
+    "freeze_verification_sha256": "1dc838bbe9d86960afb51a746d40110a4ccb1ef261695d1eb60f1958d82695e8",
+    "model_v1_checkpoint_sha256": "7ee1e7cec70738aa20fc9af3b0b732f39875fe35cbc3679d7f85cc2e6b5f2f79"
+  },
+  "safety_and_evaluation_contract": {
+    "dataset_v1_test_read_during_freeze": false,
+    "cal_holdout_read_during_freeze": false,
+    "model_v1_modified": false,
+    "cal_holdout_now_unlocked_for_collection_and_one_final_evaluation": true,
+    "no_serving_rule_changes_allowed_after_cal_holdout_inspection": true
+  },
+  "next_stage": "Collect CAL-HOLDOUT Protocol v1 exactly as predeclared (60 sign + 10 idle + 15 unknown + 8 no-person = 93 samples), audit it independently, then evaluate this frozen serving policy once without changing any rule."
+}

@@ -1,0 +1,189 @@
+{
+  "phase": "Phase 5C.2 Second-Stage Serving-Gate Comparison",
+  "generated_utc": "2026-08-22T23:16:00.721408+00:00",
+  "verified_cal_dev_audit": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5b4\\cal_dev_audit_20260823_040140\\CAL_DEV_AUDIT_SUMMARY.json",
+  "verified_threshold_only_rejection": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c1b\\tradeoff_audit_20260823_043243\\PHASE_5C1B_TRADEOFF_AUDIT.json",
+  "leakage_control": {
+    "split_unit": "complete_4_second_calibration_sample",
+    "cv": "GroupKFold(5)",
+    "same_sample_across_train_and_validation": false
+  },
+  "row_target": {
+    "accept": "scenario=sign AND frozen Transformer raw top-1 equals labelled sign",
+    "reject": "wrong raw sign OR idle OR unknown gesture"
+  },
+  "rows": {
+    "total": 2467,
+    "safe_accept": 907,
+    "reject": 1560
+  },
+  "models_compared": [
+    "logistic_diag",
+    "logistic_classaware",
+    "tree_diag",
+    "tree_classaware",
+    "rf_diag",
+    "rf_classaware"
+  ],
+  "grouped_cv_metrics": {
+    "logistic_diag": {
+      "model": "logistic_diag",
+      "feature_mode": "diagnostic_only",
+      "feature_count": 28,
+      "rows": 2467,
+      "positive_fraction": 0.3676530198621808,
+      "roc_auc": 0.9276899047295961,
+      "pr_auc": 0.8417569497044305,
+      "brier": 0.10222205101772612,
+      "balanced_accuracy_at_0_5": 0.8617451870070393,
+      "precision_at_0_5": 0.7701260911736179,
+      "recall_at_0_5": 0.8754134509371555,
+      "f1_at_0_5": 0.8194014447884417
+    },
+    "logistic_classaware": {
+      "model": "logistic_classaware",
+      "feature_mode": "class_aware",
+      "feature_count": 48,
+      "rows": 2467,
+      "positive_fraction": 0.3676530198621808,
+      "roc_auc": 0.9417323947643683,
+      "pr_auc": 0.8947607939876049,
+      "brier": 0.08311406132416817,
+      "balanced_accuracy_at_0_5": 0.8912065699827552,
+      "precision_at_0_5": 0.8307533539731682,
+      "recall_at_0_5": 0.8875413450937155,
+      "f1_at_0_5": 0.8582089552238806
+    },
+    "tree_diag": {
+      "model": "tree_diag",
+      "feature_mode": "diagnostic_only",
+      "feature_count": 28,
+      "rows": 2467,
+      "positive_fraction": 0.3676530198621808,
+      "roc_auc": 0.9310593531789784,
+      "pr_auc": 0.8710948764801025,
+      "brier": 0.1037126256113023,
+      "balanced_accuracy_at_0_5": 0.8723726429762814,
+      "precision_at_0_5": 0.7416812609457093,
+      "recall_at_0_5": 0.9338478500551268,
+      "f1_at_0_5": 0.8267447535383113
+    },
+    "tree_classaware": {
+      "model": "tree_classaware",
+      "feature_mode": "class_aware",
+      "feature_count": 48,
+      "rows": 2467,
+      "positive_fraction": 0.3676530198621808,
+      "roc_auc": 0.9296472592090012,
+      "pr_auc": 0.8462241712345159,
+      "brier": 0.09982699011994406,
+      "balanced_accuracy_at_0_5": 0.8735140502643259,
+      "precision_at_0_5": 0.7699530516431925,
+      "recall_at_0_5": 0.9040793825799338,
+      "f1_at_0_5": 0.8316430020283976
+    },
+    "rf_diag": {
+      "model": "rf_diag",
+      "feature_mode": "diagnostic_only",
+      "feature_count": 28,
+      "rows": 2467,
+      "positive_fraction": 0.3676530198621808,
+      "roc_auc": 0.9487829700619116,
+      "pr_auc": 0.9117383996785255,
+      "brier": 0.08684709460306358,
+      "balanced_accuracy_at_0_5": 0.8831036383682469,
+      "precision_at_0_5": 0.780281690140845,
+      "recall_at_0_5": 0.9162072767364939,
+      "f1_at_0_5": 0.8427991886409736
+    },
+    "rf_classaware": {
+      "model": "rf_classaware",
+      "feature_mode": "class_aware",
+      "feature_count": 48,
+      "rows": 2467,
+      "positive_fraction": 0.3676530198621808,
+      "roc_auc": 0.9557098634551776,
+      "pr_auc": 0.9345140556495736,
+      "brier": 0.08259053771323722,
+      "balanced_accuracy_at_0_5": 0.8868600344895825,
+      "precision_at_0_5": 0.7878787878787878,
+      "recall_at_0_5": 0.9173098125689085,
+      "f1_at_0_5": 0.847682119205298
+    }
+  },
+  "serving_policy_candidates": 702,
+  "candidates_meeting_all_diagnostic_targets": 6,
+  "diagnostic_targets_not_frozen_requirements": {
+    "idle_rejection_min": 0.95,
+    "unknown_rejection_min": 0.8,
+    "worst_sign_sample_success_min": 0.4,
+    "wrong_sign_sample_emission_max": 0.15
+  },
+  "provisional_gate": {
+    "status": "PROVISIONAL_FEASIBLE_NOT_FROZEN",
+    "selected_from": "Grouped out-of-fold CAL-DEV predictions only",
+    "candidate": {
+      "candidate_id": 532,
+      "model": "rf_diag",
+      "gate_probability_threshold": 0.65,
+      "stability_window": 3,
+      "stability_ratio": 0.6,
+      "score": 0.8854983606557377,
+      "sign_sample_success": 0.89,
+      "macro_sign_sample_success": 0.89,
+      "worst_sign_sample_success": 0.6,
+      "wrong_sign_sample_emission": 0.13,
+      "idle_rejection": 1.0,
+      "unknown_rejection": 0.92,
+      "emitted_sign_precision": 0.9131147540983606,
+      "meets_all_diagnostic_targets": true,
+      "rank": 1
+    },
+    "per_sign_sample_success": {
+      "Again": 0.8,
+      "Ayubowan": 1.0,
+      "Baby": 1.0,
+      "Dont_Know": 1.0,
+      "Food": 0.8,
+      "Help": 0.8,
+      "How_are_you": 0.8,
+      "How_many": 1.0,
+      "How_much": 1.0,
+      "I": 0.6,
+      "One": 1.0,
+      "Police": 1.0,
+      "Problem": 1.0,
+      "Road": 1.0,
+      "Small": 0.6,
+      "Thank_you": 1.0,
+      "Time": 0.6,
+      "Where": 1.0,
+      "Wrong": 1.0,
+      "You": 0.8
+    },
+    "warning": "NOT FROZEN. CAL-HOLDOUT remains locked. Phase 5C.3 must explicitly review and freeze a complete serving policy before holdout collection/access."
+  },
+  "dataset_v1_test_read": false,
+  "cal_holdout_accessed": false,
+  "model_v1_modified": false,
+  "rules_frozen": false,
+  "limitations": [
+    "The gate can reject unsafe raw Transformer outputs but cannot change an incorrect raw class into the correct vocabulary class.",
+    "Performance reported here is grouped out-of-fold CAL-DEV development evidence, not CAL-HOLDOUT performance.",
+    "No-person remains a separate pose-loss/reset rule because the collector intentionally generates no classifier rows while pose is absent."
+  ],
+  "next_stage": "Phase 5C.3: review the OOF gate comparison and either freeze one complete serving policy or reject this gate family. CAL-HOLDOUT must remain locked until that explicit decision.",
+  "evidence_files": {
+    "grouped_cv_model_metrics_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\grouped_cv_model_metrics.csv",
+    "sample_fold_assignments_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\sample_group_fold_assignments.csv",
+    "oof_probabilities_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\oof_gate_probabilities.csv",
+    "all_policy_candidates_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\all_serving_gate_policy_candidates.csv",
+    "top_50_candidates_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\top_50_serving_gate_candidates.csv",
+    "per_sign_success_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\provisional_gate_per_sign_success.csv",
+    "feature_importance_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\provisional_gate_feature_importance.csv",
+    "model_comparison_png": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\grouped_cv_gate_model_comparison.png",
+    "policy_tradeoff_png": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\serving_gate_policy_tradeoff.png",
+    "per_sign_png": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\provisional_gate_per_sign_success.png",
+    "feature_importance_png": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\08_live_calibration\\phase_5c2\\gate_comparison_20260823_044246\\provisional_gate_feature_importance.png"
+  }
+}

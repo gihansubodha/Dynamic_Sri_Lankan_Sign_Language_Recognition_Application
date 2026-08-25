@@ -1,0 +1,159 @@
+{
+  "phase": "Phase 3E.1 Transformer Hyperparameter Optimization",
+  "generated_utc": "2026-08-22T09:37:30.125229+00:00",
+  "run_mode": "full",
+  "smoke_test_result_is_not_final": false,
+  "device": {
+    "type": "cuda",
+    "description": "CUDA - NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch_version": "2.5.1+cu121",
+    "torch_cuda_version": "12.1",
+    "optuna_version": "4.9.0"
+  },
+  "data_boundary": {
+    "dataset_version": "Dataset v1",
+    "train_sequences_used": 600,
+    "classes": 20,
+    "class_order": [
+      "Again",
+      "Ayubowan",
+      "Baby",
+      "Dont_Know",
+      "Food",
+      "Help",
+      "How_are_you",
+      "How_many",
+      "How_much",
+      "I",
+      "One",
+      "Police",
+      "Problem",
+      "Road",
+      "Small",
+      "Thank_you",
+      "Time",
+      "Where",
+      "Wrong",
+      "You"
+    ],
+    "feature_version": "ssl_v1_body_centered_64x258",
+    "sequence_shape": [
+      64,
+      258
+    ],
+    "official_validation_used": false,
+    "test_used": false
+  },
+  "protocol": {
+    "search_method": "Optuna TPESampler",
+    "sampler_seed": 42,
+    "requested_trials": 30,
+    "completed_trials": 30,
+    "stratified_cv_folds": 5,
+    "maximum_epochs_per_fold": 50,
+    "early_stopping_patience": 8,
+    "primary_metric": "macro_f1",
+    "objective": "maximize mean CV macro F1",
+    "current_configuration_enqueued_as_trial_0": true,
+    "search_space": {
+      "learning_rate": [
+        0.0001,
+        0.00025,
+        0.0005,
+        0.001
+      ],
+      "d_model": [
+        64,
+        128,
+        256
+      ],
+      "num_heads": [
+        2,
+        4,
+        8
+      ],
+      "num_encoder_layers": [
+        1,
+        2,
+        3
+      ],
+      "dropout": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "classifier_dropout": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "batch_size": [
+        16,
+        32,
+        64
+      ]
+    },
+    "fixed_weight_decay": 0.0001,
+    "fixed_label_smoothing": 0.05,
+    "ffn_rule": "ffn_width = 2 * d_model"
+  },
+  "best_trial": {
+    "phase": "Phase 3E.1 Transformer Hyperparameter Optimization",
+    "generated_utc": "2026-08-22T09:37:30.124479+00:00",
+    "run_mode": "full",
+    "smoke_test_result_is_not_final": false,
+    "selection_scope": "TRAIN-only stratified cross-validation",
+    "official_validation_used": false,
+    "test_used": false,
+    "objective": "maximize mean cross-validation macro F1",
+    "trial_number": 5,
+    "mean_cv_macro_f1": 1.0,
+    "std_cv_macro_f1": 0.0,
+    "mean_cv_accuracy": 1.0,
+    "mean_cv_macro_precision": 1.0,
+    "mean_cv_macro_recall": 1.0,
+    "parameter_count": 1142548,
+    "hyperparameters": {
+      "learning_rate": 0.0001,
+      "d_model": 256,
+      "num_heads": 4,
+      "num_encoder_layers": 2,
+      "dropout": 0.1,
+      "classifier_dropout": 0.2,
+      "batch_size": 16,
+      "ffn_width": 512,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.05,
+      "scheduler": {
+        "type": "ReduceLROnPlateau",
+        "mode": "max",
+        "factor": 0.5,
+        "patience": 3,
+        "min_lr": 1e-06
+      },
+      "gradient_clip_norm": 5.0
+    },
+    "next_rule": "Do not touch TEST. Review this TRAIN-only tuning result first. Then use the selected hyperparameters in Phase 3E.2 for one official VALIDATION confirmation."
+  },
+  "total_tuning_seconds": 1607.790335200014,
+  "evidence_files": {
+    "train_input_manifest_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\hyperparameter_tuning\\transformer_tuning_full\\20260822_144040\\train_input_manifest.csv",
+    "cv_fold_results_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\hyperparameter_tuning\\transformer_tuning_full\\20260822_144040\\cv_fold_results.csv",
+    "optuna_trials_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\hyperparameter_tuning\\transformer_tuning_full\\20260822_144040\\optuna_trials.csv",
+    "best_hyperparameters_json": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\hyperparameter_tuning\\transformer_tuning_full\\20260822_144040\\best_hyperparameters.json",
+    "optimization_history_png": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\hyperparameter_tuning\\transformer_tuning_full\\20260822_144040\\optimization_history.png",
+    "hyperparameter_importance_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\hyperparameter_tuning\\transformer_tuning_full\\20260822_144040\\hyperparameter_importance.csv",
+    "hyperparameter_importance_png": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\hyperparameter_tuning\\transformer_tuning_full\\20260822_144040\\hyperparameter_importance.png"
+  },
+  "interpretation_rules": [
+    "Smoke-test tuning scores are not model-selection evidence.",
+    "Full tuning uses TRAIN sequences only.",
+    "The official VALIDATION split is not read by this script.",
+    "TEST is not read, preprocessed or evaluated by this script.",
+    "The best hyperparameters are selected by mean stratified-CV Macro F1.",
+    "The selected configuration must receive one official VALIDATION confirmation before final freeze.",
+    "TEST remains untouched until the final model is frozen."
+  ]
+}

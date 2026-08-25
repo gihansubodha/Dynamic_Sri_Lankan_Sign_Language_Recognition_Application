@@ -1,0 +1,115 @@
+{
+  "phase": "Phase 3E.2 Tuned Transformer Official VALIDATION Confirmation",
+  "generated_utc": "2026-08-22T09:43:29.116985+00:00",
+  "run_mode": "full_validation_confirmation",
+  "data_boundary": {
+    "train_used": 600,
+    "official_validation_used": 200,
+    "test_used": false,
+    "classes": 20,
+    "feature_version": "ssl_v1_body_centered_64x258",
+    "sequence_shape": [
+      64,
+      258
+    ]
+  },
+  "candidate_selection_before_validation": {
+    "source": "Phase 3E.1 TRAIN-only Optuna 5-fold CV",
+    "perfect_cv_trials": [
+      5,
+      6,
+      11,
+      15,
+      17,
+      23,
+      24
+    ],
+    "chosen_equivalent_configuration_trials": [
+      11,
+      23,
+      24
+    ],
+    "selection_reason": "Trials 11/23/24 independently repeated the same 309,140-parameter configuration and each achieved mean CV Macro F1=1.0000, std=0.0000. The 1,142,548-parameter Trial 5 was not preferred because it offered no primary-metric advantage."
+  },
+  "device": {
+    "type": "cuda",
+    "description": "CUDA - NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch_version": "2.5.1+cu121",
+    "torch_cuda_version": "12.1"
+  },
+  "model": {
+    "architecture": "Compact Transformer",
+    "parameter_count": 309140,
+    "hyperparameters": {
+      "learning_rate": 0.0001,
+      "d_model": 128,
+      "num_heads": 4,
+      "num_encoder_layers": 2,
+      "ffn_width": 256,
+      "dropout": 0.1,
+      "classifier_dropout": 0.3,
+      "batch_size": 16,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.05,
+      "random_seed": 42
+    },
+    "best_epoch": 31,
+    "checkpoint_file": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\06_models\\temporal\\transformer\\transformer_tuned_validation_confirmation\\20260822_151250\\best_tuned_transformer_checkpoint.pt",
+    "checkpoint_sha256": "f62942febe9e2c668113955743383c5fde69fd9e1ad548eca9882a0ede49ed1e"
+  },
+  "training": {
+    "epochs_completed": 43,
+    "maximum_epochs": 80,
+    "early_stopping_patience": 12,
+    "training_seconds": 34.654998300014995
+  },
+  "train_metrics_at_selected_checkpoint": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0
+  },
+  "metrics": {
+    "validation_loss": 0.7789290690422058,
+    "validation_accuracy": 0.855,
+    "validation_balanced_accuracy": 0.8549999999999999,
+    "validation_macro_precision": 0.9047093837535014,
+    "validation_macro_recall": 0.8549999999999999,
+    "validation_macro_f1": 0.8355348404032614,
+    "validation_weighted_f1": 0.8355348404032614
+  },
+  "comparison_with_pre_tuning_transformer": {
+    "current_transformer": {
+      "reference_file": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_full\\20260822_112507\\transformer_results.json",
+      "accuracy": 0.885,
+      "macro_precision": 0.912697,
+      "macro_recall": 0.885,
+      "macro_f1": 0.876836
+    },
+    "tuned_candidate": {
+      "accuracy": 0.855,
+      "macro_precision": 0.9047093837535014,
+      "macro_recall": 0.8549999999999999,
+      "macro_f1": 0.8355348404032614
+    },
+    "differences_tuned_minus_current": {
+      "accuracy": -0.030000000000000027,
+      "macro_precision": -0.007987616246498574,
+      "macro_recall": -0.030000000000000138,
+      "macro_f1": -0.041301159596738524
+    }
+  },
+  "evidence_files": {
+    "training_history_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_tuned_validation_confirmation\\20260822_151250\\training_history.csv",
+    "training_history_json": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_tuned_validation_confirmation\\20260822_151250\\training_history.json",
+    "validation_predictions_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_tuned_validation_confirmation\\20260822_151250\\validation_predictions.csv",
+    "per_class_metrics_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_tuned_validation_confirmation\\20260822_151250\\per_class_metrics.csv",
+    "confusion_matrix_csv": "D:\\c users\\Downloads\\Sinhala Sign Language App\\Codes\\dataset_gathering\\dataset\\07_evaluation\\temporal\\transformer\\transformer_tuned_validation_confirmation\\20260822_151250\\confusion_matrix.csv"
+  },
+  "interpretation_rules": [
+    "This is the single official VALIDATION confirmation run of the preselected tuned candidate.",
+    "TEST is not read or evaluated by this script.",
+    "After reviewing this result, select the final Dataset v1 model and freeze it before TEST.",
+    "Do not launch another tuning search based on this validation result."
+  ]
+}

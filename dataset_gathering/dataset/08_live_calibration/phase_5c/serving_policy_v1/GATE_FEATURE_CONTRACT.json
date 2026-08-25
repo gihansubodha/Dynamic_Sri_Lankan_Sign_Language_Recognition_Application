@@ -1,0 +1,46 @@
+{
+  "policy_id": "ssl_serving_policy_v1",
+  "gate_model": "RandomForestClassifier",
+  "gate_family": "rf_diag",
+  "class_identity_features": false,
+  "feature_count": 28,
+  "feature_order": [
+    "top1_probability",
+    "top2_probability",
+    "top3_probability",
+    "decision_margin",
+    "top1_top3_gap",
+    "top3_probability_sum",
+    "top3_residual_probability",
+    "probability_entropy_4bin",
+    "rolling_pose_motion",
+    "rolling_hand_motion",
+    "rolling_total_motion",
+    "rolling_any_hand_percent",
+    "rolling_both_hands_percent",
+    "same_label_run",
+    "same_label_run_capped10",
+    "persistence_3",
+    "persistence_5",
+    "persistence_7",
+    "switch_rate_5",
+    "switch_rate_7",
+    "confidence_mean_3",
+    "confidence_mean_5",
+    "confidence_std_5",
+    "margin_mean_3",
+    "margin_mean_5",
+    "motion_mean_3",
+    "motion_mean_5",
+    "hand_coverage_mean_3"
+  ],
+  "feature_semantics": {
+    "base_probability_features": "Current frozen Transformer top-1/top-2/top-3 probabilities, margins and 4-bin probability entropy.",
+    "motion_features": "Frozen rolling MediaPipe/body-centred diagnostic motion and hand-coverage measures.",
+    "temporal_features": "Causal recent raw-label persistence, label-switch rate, same-label run length, and recent confidence/margin/motion statistics. No future prediction row is used."
+  },
+  "row_target_used_for_training": {
+    "1_ACCEPT": "CAL-DEV scenario is a known sign AND frozen Transformer raw top-1 equals the labelled sign.",
+    "0_REJECT": "wrong raw Transformer class OR idle OR unknown gesture."
+  }
+}

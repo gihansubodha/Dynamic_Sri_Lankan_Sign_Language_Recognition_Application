@@ -1,0 +1,35 @@
+{
+  "phase": "Phase 5C.3 Serving Policy v1 Freeze",
+  "generated_utc": "2026-08-22T23:25:28.814843+00:00",
+  "status": "PASS",
+  "checks": {
+    "model_v1_frozen": true,
+    "cal_dev_audit_pass_157_of_157": true,
+    "threshold_only_family_rejected": true,
+    "phase_5c2_has_feasible_candidate": true,
+    "selected_candidate_exact_match": true,
+    "selected_gate_diagnostic_only": true,
+    "selected_candidate_meets_review_targets": true,
+    "cal_holdout_not_read": true,
+    "dataset_v1_test_not_read": true,
+    "model_v1_not_modified": true,
+    "gate_serialization_roundtrip": true,
+    "pose_loss_8_frames_detects_all_12_no_person_dev_samples": true
+  },
+  "serialized_gate_max_probability_difference": 4.440892098500626e-16,
+  "artifact_sha256": {
+    "second_stage_gate_rf_diag.joblib": "4a1389aee5bee76dba4a21a7ddb04b4b15110942c1f9b235559577dcf5c87884",
+    "GATE_FEATURE_CONTRACT.json": "14270de0f501436ecbabac9c912e96bdb4ea19026d6421739357c11d8fe90603",
+    "SERVING_POLICY_V1.json": "103149a9fb2a79d25f21c1f63582d8113c3e2743387f4143cb990457437e61ab",
+    "TRAINING_PROVENANCE.json": "3152580292c39d526f9046ae823624455eba64f164aafce1d0b1fa83b885987d",
+    "source\\phase_5c2_second_stage_serving_gate_comparison.py": "cc1ce2ddb18d291870a90f2c446543a9371c610c5840b76838dd5b600004c82c",
+    "source\\phase_5c3_freeze_serving_policy_v1.py": "44178c0362678224f6b3a8d991deb1cb52018c7603d2bfbbf63b4da423b01bef"
+  },
+  "software": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3"
+  }
+}

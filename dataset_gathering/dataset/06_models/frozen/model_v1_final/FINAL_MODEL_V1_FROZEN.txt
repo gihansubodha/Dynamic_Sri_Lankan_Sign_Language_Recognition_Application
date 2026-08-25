@@ -1,0 +1,34 @@
+SINHALA SIGN LANGUAGE APP — FINAL MODEL v1 FREEZE
+================================================================
+
+STATUS: FROZEN
+
+Selected model:
+  Original pre-tuning Compact Transformer
+
+Selected checkpoint:
+  Epoch 18
+
+Checkpoint SHA-256:
+  7ee1e7cec70738aa20fc9af3b0b732f39875fe35cbc3679d7f85cc2e6b5f2f79
+
+Selected official VALIDATION performance:
+  Accuracy        : 0.8850
+  Macro Precision : 0.912697
+  Macro Recall    : 0.8850
+  Macro F1        : 0.876836
+
+Tuned candidate confirmation:
+  Accuracy        : 0.8550
+  Macro Precision : 0.904709
+  Macro Recall    : 0.8550
+  Macro F1        : 0.835535
+
+Decision:
+  Tuned candidate rejected because official VALIDATION Macro F1 decreased by
+  -0.041301. The original Transformer remains final Model v1.
+
+TEST used before freeze: NO
+
+NEXT:
+  Frozen TEST preprocessing -> independent integrity audits -> ONE final TEST evaluation.

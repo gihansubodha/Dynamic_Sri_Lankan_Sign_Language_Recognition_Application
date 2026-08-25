@@ -1,0 +1,70 @@
+{
+  "policy_id": "ssl_serving_policy_v1",
+  "status": "FROZEN",
+  "created_utc": "2026-08-22T23:25:28.692259+00:00",
+  "frozen_model_v1_unchanged": true,
+  "gate": {
+    "artifact": "second_stage_gate_rf_diag.joblib",
+    "family": "RandomForestClassifier",
+    "phase_5c2_name": "rf_diag",
+    "diagnostic_only": true,
+    "class_aware": false,
+    "probability_threshold": 0.65,
+    "model_parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced_subsample",
+      "criterion": "gini",
+      "max_depth": 7,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 10,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 300,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "accept_semantics": "Gate probability >= 0.65 makes the CURRENT raw Transformer label eligible for temporal confirmation.",
+    "reject_visible_state": "NO_SIGN"
+  },
+  "temporal_confirmation": {
+    "window_predictions": 3,
+    "required_persistence_ratio": 0.6,
+    "effective_minimum_matching_labels": 2,
+    "current_raw_label_must_equal_window_majority": true,
+    "history_reset_when_gate_rejects": true,
+    "insufficient_history_visible_state": "UNCERTAIN",
+    "insufficient_persistence_visible_state": "UNCERTAIN"
+  },
+  "pose_and_buffer": {
+    "current_pose_absent_visible_state": "NO_SIGN",
+    "pose_loss_reset_frames": 8,
+    "after_pose_loss_reset": [
+      "clear 64-frame feature buffer",
+      "clear serving-gate temporal history",
+      "clear previous displayed sign"
+    ],
+    "buffer_not_full_visible_state": "NO_SIGN",
+    "model_warmup_required_before_user_recognition": true
+  },
+  "visible_state_machine": {
+    "NO_SIGN": [
+      "current pose is absent",
+      "rolling 64-frame buffer is not ready",
+      "gate probability is below 0.65"
+    ],
+    "UNCERTAIN": [
+      "gate passes but fewer than 3 accepted predictions exist",
+      "gate passes but 3-prediction label persistence is insufficient"
+    ],
+    "SIGN": "gate passes AND at least 2 of the last 3 accepted raw labels agree AND the current raw label equals that majority label"
+  },
+  "known_limitation": "The serving gate cannot relabel a wrong frozen Transformer prediction. It can only accept or suppress that raw class."
+}

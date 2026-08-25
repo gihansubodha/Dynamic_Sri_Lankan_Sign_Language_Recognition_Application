@@ -1,0 +1,38 @@
+{
+  "phase": "Phase 3E.1 Transformer Hyperparameter Optimization",
+  "generated_utc": "2026-08-22T09:37:30.124479+00:00",
+  "run_mode": "full",
+  "smoke_test_result_is_not_final": false,
+  "selection_scope": "TRAIN-only stratified cross-validation",
+  "official_validation_used": false,
+  "test_used": false,
+  "objective": "maximize mean cross-validation macro F1",
+  "trial_number": 5,
+  "mean_cv_macro_f1": 1.0,
+  "std_cv_macro_f1": 0.0,
+  "mean_cv_accuracy": 1.0,
+  "mean_cv_macro_precision": 1.0,
+  "mean_cv_macro_recall": 1.0,
+  "parameter_count": 1142548,
+  "hyperparameters": {
+    "learning_rate": 0.0001,
+    "d_model": 256,
+    "num_heads": 4,
+    "num_encoder_layers": 2,
+    "dropout": 0.1,
+    "classifier_dropout": 0.2,
+    "batch_size": 16,
+    "ffn_width": 512,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "scheduler": {
+      "type": "ReduceLROnPlateau",
+      "mode": "max",
+      "factor": 0.5,
+      "patience": 3,
+      "min_lr": 1e-06
+    },
+    "gradient_clip_norm": 5.0
+  },
+  "next_rule": "Do not touch TEST. Review this TRAIN-only tuning result first. Then use the selected hyperparameters in Phase 3E.2 for one official VALIDATION confirmation."
+}
