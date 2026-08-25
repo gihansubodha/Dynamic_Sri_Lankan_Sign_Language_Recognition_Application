@@ -1,0 +1,130 @@
+{
+  "mapping_version": "sinhala_labels_v1",
+  "application_version": "1.0.0",
+  "status": "FINAL_USER_CONFIRMED",
+  "notes": "UI-only mapping. Frozen internal Model v1 labels remain unchanged. English and Sinhala values are user-facing display labels.",
+  "internal_label_order": [
+    "Again",
+    "Ayubowan",
+    "Baby",
+    "Dont_Know",
+    "Food",
+    "Help",
+    "How_are_you",
+    "How_many",
+    "How_much",
+    "I",
+    "One",
+    "Police",
+    "Problem",
+    "Road",
+    "Small",
+    "Thank_you",
+    "Time",
+    "Where",
+    "Wrong",
+    "You"
+  ],
+  "labels": {
+    "Again": {
+      "english": "Again",
+      "sinhala": "නැවත",
+      "verified": true
+    },
+    "Ayubowan": {
+      "english": "Ayubowan",
+      "sinhala": "ආයුබෝවන්",
+      "verified": true
+    },
+    "Baby": {
+      "english": "Baby",
+      "sinhala": "බබා",
+      "verified": true
+    },
+    "Dont_Know": {
+      "english": "Don't know",
+      "sinhala": "දන්නේ නැහැ",
+      "verified": true
+    },
+    "Food": {
+      "english": "Food",
+      "sinhala": "කෑම",
+      "verified": true
+    },
+    "Help": {
+      "english": "Help",
+      "sinhala": "උදව්",
+      "verified": true
+    },
+    "How_are_you": {
+      "english": "How are you?",
+      "sinhala": "ඔබට කොහොමද?",
+      "verified": true
+    },
+    "How_many": {
+      "english": "How many?",
+      "sinhala": "කොපමණද?",
+      "verified": true
+    },
+    "How_much": {
+      "english": "How much?",
+      "sinhala": "කීයක්ද?",
+      "verified": true
+    },
+    "I": {
+      "english": "I / Me",
+      "sinhala": "මම",
+      "verified": true
+    },
+    "One": {
+      "english": "One",
+      "sinhala": "එක",
+      "verified": true
+    },
+    "Police": {
+      "english": "Police",
+      "sinhala": "පොලිසිය",
+      "verified": true
+    },
+    "Problem": {
+      "english": "Problem",
+      "sinhala": "ගැටලුව",
+      "verified": true
+    },
+    "Road": {
+      "english": "Road",
+      "sinhala": "පාර",
+      "verified": true
+    },
+    "Small": {
+      "english": "Small",
+      "sinhala": "කුඩා",
+      "verified": true
+    },
+    "Thank_you": {
+      "english": "Thank you",
+      "sinhala": "ස්තුතියි",
+      "verified": true
+    },
+    "Time": {
+      "english": "Time",
+      "sinhala": "වේලාව",
+      "verified": true
+    },
+    "Where": {
+      "english": "Where?",
+      "sinhala": "කොහෙද?",
+      "verified": true
+    },
+    "Wrong": {
+      "english": "Wrong",
+      "sinhala": "වැරදියි",
+      "verified": true
+    },
+    "You": {
+      "english": "You",
+      "sinhala": "ඔබ",
+      "verified": true
+    }
+  }
+}
