@@ -1,0 +1,4 @@
+opencv-python>=4.8
+Pillow>=10.0
+# Optional on Windows - gives readable camera device names
+pygrabber>=0.2
